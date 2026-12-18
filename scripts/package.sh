@@ -47,8 +47,14 @@ if command -v dotnet >/dev/null 2>&1; then
   fi
 fi
 
+# Platform tarballs (common on mac/linux)
+(cd "$DIST" && tar -czf "${NAME}-${VERSION}-mac.tar.gz" -C mac .)
+(cd "$DIST" && tar -czf "${NAME}-${VERSION}-windows-dotnet.tar.gz" -C windows-dotnet .)
+(cd "$DIST" && tar -czf "${NAME}-${VERSION}-android.tar.gz" -C android .)
+(cd "$DIST" && tar -czf "${NAME}-${VERSION}-ios.tar.gz" -C ios .)
+
 # checksums
-(cd "$DIST" && sha256sum *.zip > SHA256SUMS.txt)
+(cd "$DIST" && sha256sum *.zip *.tar.gz > SHA256SUMS.txt)
 
 echo "Packages created in $DIST:"
 ls -lh "$DIST"/*.zip "$DIST"/SHA256SUMS.txt
