@@ -1,0 +1,20 @@
+# Included or referenced; main .gitlab-ci.yml uses this job
+mirror_to_github:
+  stage: mirror
+  image: alpine:3.20
+  rules:
+    - if: '$CI_PROJECT_PATH == "BENDER_5000/sc_not_commadrid"'
+  before_script:
+    - apk add --no-cache git
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
+  script:
+    - |
+      set -euo pipefail
+      if [ -z "${GITHUB_MIRROR_TOKEN:-}" ] || [ -z "${GITHUB_MIRROR_REPO:-}" ]; then
+        echo "Missing GITHUB_MIRROR_TOKEN or GITHUB_MIRROR_REPO CI/CD variables"
+        exit 1
+      fi
+      git remote remove github || true
+      git remote add github "https://x-access-token:${GITHUB_MIRROR_TOKEN}@${GITHUB_MIRROR_REPO#https://}"
+      git fetch --all --tags
+      git push --mirror github
