@@ -1,0 +1,44 @@
+# .NET
+**/bin/
+**/obj/
+*.user
+*.suo
+*.cache
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Android
+android/.gradle/
+android/local.properties
+android/**/build/
+android/captures/
+
+# iOS
+ios/**/DerivedData/
+ios/**/xcuserdata/
+
+# Local config / secrets
+.cmadrid-notificaciones/
+*.p12
+*.pfx
+*.pem
+*.key
+notificaciones.json
+salida.json
+
+# Dist temp
+/tmp/
+
+# dist
+/dist/

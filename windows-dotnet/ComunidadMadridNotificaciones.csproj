@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>cmadrid-notificaciones</AssemblyName>
+    <RootNamespace>ComunidadMadridNotificaciones</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>BENDER35</Authors>
+    <Description>Gestor de notificaciones electrónicas de la Comunidad de Madrid</Description>
+  </PropertyGroup>
+</Project>
