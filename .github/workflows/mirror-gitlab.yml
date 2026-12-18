@@ -6,7 +6,7 @@ on:
     tags: ["**"]
   workflow_dispatch:
   schedule:
-    - cron: "17 */6 * * *" # periodic sync safeguard
+    - cron: "17 */6 * * *"
 
 jobs:
   mirror-to-gitlab:
@@ -29,4 +29,5 @@ jobs:
             exit 1
           fi
           git remote add gitlab "https://oauth2:${GITLAB_TOKEN}@${GITLAB_REPO#https://}"
-          git push --mirror gitlab
+          git push gitlab --all --force
+          git push gitlab --tags --force
